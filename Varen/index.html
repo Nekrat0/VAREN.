@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="VAREN — Mode contemporaine, élégante et intemporelle.">
+
+    <title>VAREN — Wear Confidence.</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap"
+          rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="style.css">
+</head>
+
+<body>
+
+    <!-- =====================================
+         BARRE DE LIVRAISON
+    ====================================== -->
+
+    <div class="shipping-bar">
+
+        LIVRAISON OFFERTE DÈS 10.000FC D’ACHAT
+
+        <button class="shipping-close"
+                aria-label="Fermer">
+            ×
+        </button>
+
+    </div>
+
+
+    <!-- =====================================
+         HEADER
+    ====================================== -->
+
+    <header class="header"
+            id="header">
+
+        <!-- LOGO -->
+
+        <a href="#"
+           class="logo">
+          <img src="images/Varan logo.png" alt="Varan logo">
+        </a>
+
+
+        <!-- NAVIGATION DESKTOP -->
+
+        <nav class="desktop-nav"
+             aria-label="Navigation principale">
+
+            <a href="#homme">
+                HOMME
+            </a>
+
+            <a href="#femme">
+                FEMME
+            </a>
+
+            <a href="#nouveautes">
+                NOUVEAUTÉS
+            </a>
+
+            <a href="#collections">
+                COLLECTIONS
+            </a>
+
+            <a href="#about">
+                À PROPOS
+            </a>
+
+        </nav>
+
+
+        <!-- ACTIONS -->
+
+        <div class="header-actions">
+
+            <!-- Recherche -->
+
+            <button
+                aria-label="Rechercher"
+                id="searchBtn"
+                class="icon-btn">
+
+                ⌕
+
+            </button>
+            
+
+
+            <!-- Compte -->
+
+            <button
+                aria-label="Mon compte"
+                class="icon-btn">
+
+                ♙
+
+            </button>
+
+
+            <!-- Panier -->
+
+            <button
+                aria-label="Panier"
+                class="icon-btn cart-btn"
+                id="cartBtn">
+
+                ♧
+
+                <span class="cart-count">
+                    0
+                </span>
+
+            </button>
+
+
+            <!-- Menu mobile -->
+
+            <button
+                aria-label="Menu"
+                class="menu-btn"
+                id="menuBtn">
+
+                ☰
+
+            </button>
+
+        </div>
+
+    </header>
+    
+<!-- =====================================
+     RECHERCHE
+====================================== -->
+
+<div class="search-overlay" id="searchOverlay">
+
+    <div class="search-box">
+
+        <div class="search-header">
+
+            <span class="search-title">
+                RECHERCHER
+            </span>
+
+            <button
+                id="closeSearch"
+                class="close-search">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <div class="search-input-wrapper">
+
+            <span class="search-icon">
+                ⌕
+            </span>
+
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Rechercher un produit..."
+                autocomplete="off">
+
+        </div>
+
+
+        <div class="search-suggestions">
+
+            <p>
+                SUGGESTIONS
+            </p>
+
+            <div class="suggestion-list">
+
+                <button>
+                    Blazers
+                </button>
+
+                <button>
+                    Chemises
+                </button>
+
+                <button>
+                    Robes
+                </button>
+
+                <button>
+                    Nouveautés
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div
+            class="search-results"
+            id="searchResults">
+
+        </div>
+
+    </div>
+
+</div>
+
+
+    <!-- =====================================
+         MENU MOBILE
+    ====================================== -->
+
+    <div class="mobile-menu"
+         id="mobileMenu">
+
+        <a href="#homme">
+            Homme
+        </a>
+
+        <a href="#femme">
+            Femme
+        </a>
+
+        <a href="#nouveautes">
+            Nouveautés
+        </a>
+
+        <a href="#collections">
+            Collections
+        </a>
+
+        <a href="#about">
+            À propos
+        </a>
+
+    </div>
+
+
+    <!-- =====================================
+         CONTENU PRINCIPAL
+    ====================================== -->
+
+    <main>
+
+
+        <!-- =================================
+             HERO
+        ================================== -->
+
+        <section class="hero">
+
+            <!-- Image principale -->
+
+            <div class="hero-placeholder">
+
+                VOTRE IMAGE HERO
+
+            </div>
+
+
+            <!-- Texte du hero -->
+
+            <div class="hero-overlay">
+
+                <p class="eyebrow">
+
+                    NOUVELLE COLLECTION
+
+                </p>
+
+
+                <h1>
+
+                    WEAR
+                    <br>
+                    CONFIDENCE.
+
+                </h1>
+
+
+                <p class="hero-text">
+
+                    Des pièces intemporelles.
+                    <br>
+                    Conçues pour vous, faites pour durer.
+
+                </p>
+
+
+                <a href="#nouveautes"
+                   class="button button-dark">
+
+                    DÉCOUVRIR LA COLLECTION
+
+                </a>
+
+            </div>
+
+
+            <!-- Indicateurs -->
+
+            <div class="slider-dots">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             CATÉGORIES
+        ================================== -->
+
+        <section class="categories"
+                 id="collections">
+
+
+            <!-- HOMME -->
+
+            <a class="category-card"
+               href="#homme"
+               id="homme">
+
+                <div class="category-image placeholder">
+
+                    IMAGE HOMME
+
+                </div>
+
+
+                <div class="category-overlay">
+
+                    <h2>
+                        HOMME
+                    </h2>
+
+                    <span>
+                        DÉCOUVRIR
+                    </span>
+
+                </div>
+
+            </a>
+
+
+
+            <!-- FEMME -->
+
+            <a class="category-card"
+               href="#femme"
+               id="femme">
+
+                <div class="category-image placeholder">
+
+                    IMAGE FEMME
+
+                </div>
+
+
+                <div class="category-overlay">
+
+                    <h2>
+                        FEMME
+                    </h2>
+
+                    <span>
+                        DÉCOUVRIR
+                    </span>
+
+                </div>
+
+            </a>
+            
+            
+            
+                        <!-- ENFANTS -->
+
+            <a class="category-card"
+               href="#enfants"
+               id="enfants">
+
+                <div class="category-image placeholder">
+
+                    IMAGE ENFANTS
+
+                </div>
+
+
+                <div class="category-overlay">
+
+                    <h2>
+                        ENFANTS
+                    </h2>
+
+                    <span>
+                        DÉCOUVRIR
+                    </span>
+
+                </div>
+
+            </a>
+            
+            
+            
+            
+            <!-- NOUVEAUTÉS -->
+
+            <a class="category-card"
+               href="#nouveautes"
+               id="nouveautes">
+
+                <div class="category-image placeholder">
+
+                    IMAGE NOUVEAUTÉS
+
+                </div>
+
+
+                <div class="category-overlay">
+
+                    <h2>
+                        NOUVEAUTÉS
+                    </h2>
+
+                    <span>
+                        DÉCOUVRIR
+                    </span>
+
+                </div>
+
+            </a>
+
+
+
+        <!-- =================================
+             AVANTAGES
+        ================================== -->
+
+        <section class="benefits">
+
+
+            <!-- Livraison -->
+
+            <div>
+
+                <b>
+                    ◇
+                </b>
+
+                <div>
+
+                    <strong>
+                        LIVRAISON RAPIDE
+                    </strong>
+
+                    <small>
+                        Livraison partout dans le monde
+                    </small>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Qualité -->
+
+            <div>
+
+                <b>
+                    ◎
+                </b>
+
+                <div>
+
+                    <strong>
+                        QUALITÉ PREMIUM
+                    </strong>
+
+                    <small>
+                        Des matières sélectionnées
+                    </small>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Retours -->
+
+            <div>
+
+                <b>
+                    ↻
+                </b>
+
+                <div>
+
+                    <strong>
+                        RETOURS FACILES
+                    </strong>
+
+                    <small>
+                        14 jours pour changer d’avis
+                    </small>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Paiement -->
+
+            <div>
+
+                <b>
+                    ♙
+                </b>
+
+                <div>
+
+                    <strong>
+                        PAIEMENT SÉCURISÉ
+                    </strong>
+
+                    <small>
+                        Transactions 100% sécurisées
+                    </small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             VISION
+        ================================== -->
+
+        <section class="vision"
+                 id="about">
+
+
+            <!-- Texte -->
+
+            <div class="vision-copy">
+
+                <p class="eyebrow">
+
+                    NOTRE VISION
+
+                </p>
+
+
+                <h2>
+
+                    L’ÉLÉGANCE
+                    <br>
+                    DANS LA SIMPLICITÉ
+
+                </h2>
+
+
+                <p>
+
+                    VAREN est née de la volonté de créer
+                    une mode minimaliste, élégante et
+                    intemporelle.
+
+                    Chaque pièce raconte une histoire
+                    de confiance, de qualité et
+                    d’authenticité.
+
+                </p>
+
+
+                <a href="#"
+                   class="button button-dark">
+
+                    EN SAVOIR PLUS
+
+                </a>
+
+            </div>
+
+
+
+            <!-- Image -->
+
+            <div class="vision-image placeholder">
+
+                IMAGE COLLECTION
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             NEWSLETTER
+        ================================== -->
+
+        <section class="newsletter">
+
+
+            <div>
+
+                <p class="eyebrow">
+
+                    REJOIGNEZ L’UNIVERS VAREN
+
+                </p>
+
+
+                <p>
+
+                    Inscrivez-vous pour recevoir
+                    nos nouveautés,
+
+                    <br>
+
+                    offres exclusives et inspirations.
+
+                </p>
+
+            </div>
+
+
+
+            <form id="newsletterForm">
+
+                <input
+                    type="email"
+                    placeholder="Votre adresse e-mail"
+                    required>
+
+
+                <button type="submit">
+
+                    S’INSCRIRE
+
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer>
+
+
+        <!-- Logo -->
+
+        <div class="footer-logo">
+
+            VAREN
+
+        </div>
+
+
+
+        <!-- Boutique -->
+
+        <div class="footer-col">
+
+            <h4>
+                BOUTIQUE
+            </h4>
+
+            <a>
+                Homme
+            </a>
+
+            <a>
+                Femme
+            </a>
+
+            <a>
+                Nouveautés
+            </a>
+
+            <a>
+                Collections
+            </a>
+
+        </div>
+
+
+
+        <!-- À propos -->
+
+        <div class="footer-col">
+
+            <h4>
+                À PROPOS
+            </h4>
+
+            <a>
+                Notre histoire
+            </a>
+
+            <a>
+                Engagements
+            </a>
+
+            <a>
+                Journal
+            </a>
+
+            <a>
+                Contact
+            </a>
+
+        </div>
+
+
+
+        <!-- Aide -->
+
+        <div class="footer-col">
+
+            <h4>
+                AIDE
+            </h4>
+
+            <a>
+                FAQ
+            </a>
+
+            <a>
+                Livraison & retours
+            </a>
+
+            <a>
+                Paiement
+            </a>
+
+            <a>
+                Guide des tailles
+            </a>
+
+        </div>
+
+
+
+        <!-- Réseaux -->
+
+        <div class="footer-col">
+
+            <h4>
+                SUIVEZ-NOUS
+            </h4>
+
+            <a>
+                Instagram
+            </a>
+
+            <a>
+                Facebook
+            </a>
+
+            <a>
+                Pinterest
+            </a>
+
+        </div>
+
+
+
+        <!-- Copyright -->
+
+        <div class="footer-bottom">
+
+            <span>
+                © 2026 VAREN.
+                Tous droits réservés.
+            </span>
+
+
+            <span>
+
+                Mentions légales ·
+                CGV ·
+                Politique de confidentialité
+
+            </span>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- =====================================
+         PANIER
+    ====================================== -->
+
+    <aside class="cart-drawer"
+           id="cartDrawer"
+           aria-label="Panier">
+
+
+        <div class="cart-head">
+
+            <h2>
+                Votre panier
+            </h2>
+
+            <button id="closeCart">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <div class="cart-content">
+
+            <p>
+                Votre panier est vide.
+            </p>
+
+        </div>
+
+
+        <div class="cart-total">
+
+            <span>
+                Total
+            </span>
+
+            <strong>
+                0,00 €
+            </strong>
+
+        </div>
+
+
+        <button class="button button-dark full">
+
+            PASSER AU PAIEMENT
+
+        </button>
+
+    </aside>
+
+
+
+    <!-- Fond du panier -->
+
+    <div class="drawer-backdrop"
+         id="drawerBackdrop">
+    <<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="VAREN — Mode contemporaine, élégante et intemporelle.">
+
+    <title>VAREN — Wear Confidence.</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap"
+          rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="css/style.css">
+</head>
+
+<body>
+
+    <!-- =====================================
+         BARRE DE LIVRAISON
+    ====================================== -->
+
+    <div class="shipping-bar">
+
+        LIVRAISON OFFERTE DÈS 100€ D’ACHAT
+
+        <button class="shipping-close"
+                aria-label="Fermer">
+            ×
+        </button>
+
+    </div>
+
+
+    <!-- =====================================
+         HEADER
+    ====================================== -->
+
+    <header class="header"
+            id="header">
+
+        <!-- LOGO -->
+
+        <a href="#"
+           class="logo">
+
+            VAREN
+
+        </a>
+
+
+        <!-- NAVIGATION DESKTOP -->
+
+        <nav class="desktop-nav"
+             aria-label="Navigation principale">
+
+            <a href="#homme">
+                HOMME
+            </a>
+
+            <a href="#femme">
+                FEMME
+            </a>
+
+            <a href="#nouveautes">
+                NOUVEAUTÉS
+            </a>
+
+            <a href="#collections">
+                COLLECTIONS
+            </a>
+
+            <a href="#about">
+                À PROPOS
+            </a>
+
+        </nav>
+
+
+        <!-- ACTIONS -->
+
+        <div class="header-actions">
+
+            <!-- Recherche -->
+
+            <button
+                aria-label="Rechercher"
+                id="searchBtn"
+                class="icon-btn">
+
+                ⌕
+
+            </button>
+
+
+            <!-- Compte -->
+
+            <button
+                aria-label="Mon compte"
+                class="icon-btn">
+
+                ♙
+
+            </button>
+
+
+            <!-- Panier -->
+
+            <button
+                aria-label="Panier"
+                class="icon-btn cart-btn"
+                id="cartBtn">
+
+                ♧
+
+                <span class="cart-count">
+                    0
+                </span>
+
+            </button>
+
+
+            <!-- Menu mobile -->
+
+            <button
+                aria-label="Menu"
+                class="menu-btn"
+                id="menuBtn">
+
+                ☰
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================
+         MENU MOBILE
+    ====================================== -->
+
+    <div class="mobile-menu"
+         id="mobileMenu">
+
+        <a href="#homme">
+            Homme
+        </a>
+
+        <a href="#femme">
+            Femme
+        </a>
+
+        <a href="#nouveautes">
+            Nouveautés
+        </a>
+
+        <a href="#collections">
+            Collections
+        </a>
+
+        <a href="#about">
+            À propos
+        </a>
+
+    </div>
+
+
+    <!-- =====================================
+         CONTENU PRINCIPAL
+    ====================================== -->
+
+    <main>
+
+
+        <!-- =================================
+             HERO
+        ================================== -->
+
+        <section class="hero">
+
+            <!-- Image principale -->
+
+            <div class="hero-placeholder">
+
+                VOTRE IMAGE HERO
+
+            </div>
+
+
+            <!-- Texte du hero -->
+
+            <div class="hero-overlay">
+
+                <p class="eyebrow">
+
+                    NOUVELLE COLLECTION
+
+                </p>
+
+
+                <h1>
+
+                    WEAR
+                    <br>
+                    CONFIDENCE.
+
+                </h1>
+
+
+                <p class="hero-text">
+
+                    Des pièces intemporelles.
+                    <br>
+                    Conçues pour vous, faites pour durer.
+
+                </p>
+
+
+                <a href="#nouveautes"
+                   class="button button-dark">
+
+                    DÉCOUVRIR LA COLLECTION
+
+                </a>
+
+            </div>
+
+
+            <!-- Indicateurs -->
+
+            <div class="slider-dots">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             CATÉGORIES
+        ================================== -->
+
+        <section class="categories"
+                 id="collections">
+
+
+            <!-- HOMME -->
+
+            <a class="category-card"
+               href="#homme"
+               id="homme">
+
+                <div class="category-image placeholder">
+
+                    IMAGE HOMME
+
+                </div>
+
+
+                <div class="category-overlay">
+
+                    <h2>
+                        HOMME
+                    </h2>
+
+                    <span>
+                        DÉCOUVRIR
+                    </span>
+
+                </div>
+
+            </a>
+
+
+
+            <!-- FEMME -->
+
+            <a class="category-card"
+               href="#femme"
+               id="femme">
+
+                <div class="category-image placeholder">
+
+                    IMAGE FEMME
+
+                </div>
+
+
+                <div class="category-overlay">
+
+                    <h2>
+                        FEMME
+                    </h2>
+
+                    <span>
+                        DÉCOUVRIR
+                    </span>
+
+                </div>
+
+            </a>
+
+
+
+            <!-- NOUVEAUTÉS -->
+
+            <a class="category-card"
+               href="#nouveautes">
+
+                <div class="category-image placeholder">
+
+                    IMAGE NOUVEAUTÉS
+
+                </div>
+
+
+                <div class="category-overlay">
+
+                    <h2>
+                        NOUVEAUTÉS
+                    </h2>
+
+                    <span>
+                        DÉCOUVRIR
+                    </span>
+
+                </div>
+
+            </a>
+
+        </section>
+
+
+
+        <!-- =================================
+             AVANTAGES
+        ================================== -->
+
+        <section class="benefits">
+
+
+            <!-- Livraison -->
+
+            <div>
+
+                <b>
+                    ◇
+                </b>
+
+                <div>
+
+                    <strong>
+                        LIVRAISON RAPIDE
+                    </strong>
+
+                    <small>
+                        Livraison partout dans le monde
+                    </small>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Qualité -->
+
+            <div>
+
+                <b>
+                    ◎
+                </b>
+
+                <div>
+
+                    <strong>
+                        QUALITÉ PREMIUM
+                    </strong>
+
+                    <small>
+                        Des matières sélectionnées
+                    </small>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Retours -->
+
+            <div>
+
+                <b>
+                    ↻
+                </b>
+
+                <div>
+
+                    <strong>
+                        RETOURS FACILES
+                    </strong>
+
+                    <small>
+                        14 jours pour changer d’avis
+                    </small>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Paiement -->
+
+            <div>
+
+                <b>
+                    ♙
+                </b>
+
+                <div>
+
+                    <strong>
+                        PAIEMENT SÉCURISÉ
+                    </strong>
+
+                    <small>
+                        Transactions 100% sécurisées
+                    </small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             VISION
+        ================================== -->
+
+        <section class="vision"
+                 id="about">
+
+
+            <!-- Texte -->
+
+            <div class="vision-copy">
+
+                <p class="eyebrow">
+
+                    NOTRE VISION
+
+                </p>
+
+
+                <h2>
+
+                    L’ÉLÉGANCE
+                    <br>
+                    DANS LA SIMPLICITÉ
+
+                </h2>
+
+
+                <p>
+
+                    VAREN est née de la volonté de créer
+                    une mode minimaliste, élégante et
+                    intemporelle.
+
+                    Chaque pièce raconte une histoire
+                    de confiance, de qualité et
+                    d’authenticité.
+
+                </p>
+
+
+                <a href="#"
+                   class="button button-dark">
+
+                    EN SAVOIR PLUS
+
+                </a>
+
+            </div>
+
+
+
+            <!-- Image -->
+
+            <div class="vision-image placeholder">
+
+                IMAGE COLLECTION
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             NEWSLETTER
+        ================================== -->
+
+        <section class="newsletter">
+
+
+            <div>
+
+                <p class="eyebrow">
+
+                    REJOIGNEZ L’UNIVERS VAREN
+
+                </p>
+
+
+                <p>
+
+                    Inscrivez-vous pour recevoir
+                    nos nouveautés,
+
+                    <br>
+
+                    offres exclusives et inspirations.
+
+                </p>
+
+            </div>
+
+
+
+            <form id="newsletterForm">
+
+                <input
+                    type="email"
+                    placeholder="Votre adresse e-mail"
+                    required>
+
+
+                <button type="submit">
+
+                    S’INSCRIRE
+
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer>
+
+
+        <!-- Logo -->
+
+        <div class="footer-logo">
+
+            VAREN
+
+        </div>
+
+
+
+        <!-- Boutique -->
+
+        <div class="footer-col">
+
+            <h4>
+                BOUTIQUE
+            </h4>
+
+            <a>
+                Homme
+            </a>
+
+            <a>
+                Femme
+            </a>
+
+            <a>
+                Nouveautés
+            </a>
+
+            <a>
+                Collections
+            </a>
+
+        </div>
+
+
+
+        <!-- À propos -->
+
+        <div class="footer-col">
+
+            <h4>
+                À PROPOS
+            </h4>
+
+            <a>
+                Notre histoire
+            </a>
+
+            <a>
+                Engagements
+            </a>
+
+            <a>
+                Journal
+            </a>
+
+            <a>
+                Contact
+            </a>
+
+        </div>
+
+
+
+        <!-- Aide -->
+
+        <div class="footer-col">
+
+            <h4>
+                AIDE
+            </h4>
+
+            <a>
+                FAQ
+            </a>
+
+            <a>
+                Livraison & retours
+            </a>
+
+            <a>
+                Paiement
+            </a>
+
+            <a>
+                Guide des tailles
+            </a>
+
+        </div>
+
+
+
+        <!-- Réseaux -->
+
+        <div class="footer-col">
+
+            <h4>
+                SUIVEZ-NOUS
+            </h4>
+
+            <a>
+                Instagram
+            </a>
+
+            <a>
+                Facebook
+            </a>
+
+            <a>
+                Pinterest
+            </a>
+
+        </div>
+
+
+
+        <!-- Copyright -->
+
+        <div class="footer-bottom">
+
+            <span>
+                © 2026 VAREN.
+                Tous droits réservés.
+            </span>
+
+
+            <span>
+
+                Mentions légales ·
+                CGV ·
+                Politique de confidentialité
+
+            </span>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- =====================================
+         PANIER
+    ====================================== -->
+
+    <aside class="cart-drawer"
+           id="cartDrawer"
+           aria-label="Panier">
+
+
+        <div class="cart-head">
+
+            <h2>
+                Votre panier
+            </h2>
+
+            <button id="closeCart">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <div class="cart-content">
+
+            <p>
+                Votre panier est vide.
+            </p>
+
+        </div>
+
+
+        <div class="cart-total">
+
+            <span>
+                Total
+            </span>
+
+            <strong>
+                0,00 €
+            </strong>
+
+        </div>
+
+
+        <button class="button button-dark full">
+
+            PASSER AU PAIEMENT
+
+        </button>
+
+    </aside>
+
+
+
+    <!-- Fond du panier -->
+
+    <div class="drawer-backdrop"
+         id="drawerBackdrop">
+    </div>
+
+
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <script src="script.js"></script>
+
+</body>
+</html>/div>
+
+
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <script src="script.js"></script>
+
+</body>
+</html>
