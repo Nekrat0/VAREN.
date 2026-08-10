@@ -915,3 +915,618 @@ updateCart();
 console.log(
     "VAREN — Boutique initialisée."
 );
+
+/* =========================================
+   CATALOGUE AUTOMATIQUE VAREN
+========================================= */
+
+const productsGrid =
+    document.getElementById("productsGrid");
+
+const categoryTitle =
+    document.getElementById("categoryTitle");
+
+
+/*
+    INFORMATIONS GITHUB
+
+    Remplace "TON-PSEUDO" par ton pseudo GitHub
+*/
+
+const GITHUB_USER = "Nekrat0";
+
+const GITHUB_REPO = "VAREN.";
+
+const IMAGE_BASE =
+    `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/images`;
+
+
+/* =========================================
+   CATÉGORIES
+========================================= */
+
+const categories = {
+
+    homme: "Homme",
+
+    femme: "Femme",
+
+    enfants: "Enfants",
+
+    nouveautes: "Nouveautés"
+
+};
+
+
+/* =========================================
+   RÉCUPÉRER LES IMAGES
+========================================= */
+
+async function loadCategory(category) {
+
+    if (!productsGrid) return;
+
+
+    productsGrid.innerHTML = `
+        <p class="loading-products">
+            Chargement de la collection...
+        </p>
+    `;
+
+
+    try {
+
+        const response =
+            await fetch(
+                `${IMAGE_BASE}/${category}`
+            );
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Impossible de récupérer les images."
+            );
+
+        }
+
+
+        const files =
+            await response.json();
+
+
+        /*
+            On garde uniquement
+            les fichiers image
+        */
+
+        const images =
+            files.filter(
+                file =>
+                    file.type === "file" &&
+                    /\.(jpg|jpeg|png|webp|gif)$/i
+                        .test(file.name)
+            );
+
+
+        if (images.length === 0) {
+
+            productsGrid.innerHTML = `
+                <p class="no-products">
+                    Aucun article disponible
+                    dans cette collection.
+                </p>
+            `;
+
+            return;
+
+        }
+
+
+        /* =================================
+           CRÉATION DES CARTES
+        ================================= */
+
+        productsGrid.innerHTML =
+            images.map(
+                function(image, index) {
+
+                    /*
+                        Transforme le nom du fichier
+                        en nom lisible.
+
+                        exemple :
+
+                        linen-blazer.jpg
+
+                        devient :
+
+                        Linen Blazer
+                    */
+
+                    const productName =
+                        image.name
+                            .replace(
+                                /\.[^/.]+$/,
+                                ""
+                            )
+                            .replace(
+                                /[-_]/g,
+                                " "
+                            )
+                            .replace(
+                                /\b\w/g,
+                                letter =>
+                                    letter.toUpperCase()
+                            );
+
+
+                    return `
+
+                        <article
+                            class="product-card"
+                        >
+
+                            <a
+                                href="#"
+                                class="product-link"
+                            >
+
+                                <div
+                                    class="product-image"
+                                >
+
+                                    <img
+                                        src="${image.download_url}"
+                                        alt="${productName}"
+                                        loading="lazy"
+                                    >
+
+                                </div>
+
+
+                                <div
+                                    class="product-info"
+                                >
+
+                                    <h2>
+                                        ${productName}
+                                    </h2>
+
+                                    <p>
+                                        Prix à définir
+                                    </p>
+
+                                </div>
+
+                            </a>
+
+                        </article>
+
+                    `;
+
+                }
+            ).join("");
+
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+
+        productsGrid.innerHTML = `
+            <p class="no-products">
+                Impossible de charger
+                les articles.
+            </p>
+        `;
+
+    }
+
+}
+
+
+/* =========================================
+   DÉTECTER LA CATÉGORIE
+========================================= */
+
+if (productsGrid) {
+
+    const params =
+        new URLSearchParams(
+            window.location.search
+        );
+
+
+    const category =
+        params.get("categorie") || "homme";
+
+
+    if (categoryTitle) {
+
+        categoryTitle.textContent =
+            categories[category] ||
+            "Collection";
+
+    }
+
+
+    if (categories[category]) {
+
+        loadCategory(category);
+
+    }
+
+}
+
+/* =========================================
+   NOUVEAUTÉS AUTOMATIQUES
+========================================= */
+
+const newProducts =
+    document.getElementById("newProducts");
+
+const newPrev =
+    document.getElementById("newPrev");
+
+const newNext =
+    document.getElementById("newNext");
+
+
+/* =========================================
+   DOSSIERS À SCANNER
+========================================= */
+
+const newCategories = [
+    "homme",
+    "femme",
+    "enfants"
+];
+
+
+/* =========================================
+   RÉCUPÉRER LES NOUVEAUTÉS
+========================================= */
+
+async function loadNewArrivals() {
+
+    if (!newProducts) return;
+
+
+    newProducts.innerHTML = `
+        <p class="loading-products">
+            Chargement des nouveautés...
+        </p>
+    `;
+
+
+    try {
+
+        let allNewProducts = [];
+
+
+        /*
+            On parcourt :
+
+            images/homme/
+            images/femme/
+            images/enfants/
+        */
+
+        for (
+            const category
+            of newCategories
+        ) {
+
+            const response =
+                await fetch(
+                    `${IMAGE_BASE}/${category}`
+                );
+
+
+            if (!response.ok) {
+
+                continue;
+
+            }
+
+
+            const files =
+                await response.json();
+
+
+            /*
+                On garde uniquement
+                les images commençant par NEW_
+            */
+
+            const newFiles =
+                files.filter(
+                    file =>
+
+                        file.type === "file" &&
+
+                        /^NEW_/i.test(
+                            file.name
+                        ) &&
+
+                        /\.(jpg|jpeg|png|webp|gif)$/i
+                            .test(file.name)
+                );
+
+
+            newFiles.forEach(
+                function(file) {
+
+                    const cleanName =
+                        file.name
+                            .replace(
+                                /^NEW_/i,
+                                ""
+                            )
+                            .replace(
+                                /\.[^/.]+$/,
+                                ""
+                            )
+                            .replace(
+                                /[-_]/g,
+                                " "
+                            )
+                            .replace(
+                                /\b\w/g,
+                                letter =>
+                                    letter.toUpperCase()
+                            );
+
+
+                    allNewProducts.push({
+
+                        name: cleanName,
+
+                        category: category,
+
+                        image:
+                            file.download_url
+
+                    });
+
+                }
+            );
+
+        }
+
+
+        /* =================================
+           AUCUNE NOUVEAUTÉ
+        ================================= */
+
+        if (
+            allNewProducts.length === 0
+        ) {
+
+            newProducts.innerHTML = `
+                <p class="no-products">
+                    Aucune nouveauté pour le moment.
+                </p>
+            `;
+
+            return;
+
+        }
+
+
+        /* =================================
+           AFFICHAGE
+        ================================= */
+
+        newProducts.innerHTML =
+            allNewProducts.map(
+                function(product) {
+
+                    const categoryName =
+                        categories[
+                            product.category
+                        ] ||
+                        product.category;
+
+
+                    return `
+
+                        <article
+                            class="new-product-card"
+                        >
+
+                            <div
+                                class="new-product-image"
+                            >
+
+                                <img
+                                    src="${product.image}"
+                                    alt="${product.name}"
+                                    loading="lazy"
+                                >
+
+                            </div>
+
+
+                            <div
+                                class="new-product-info"
+                            >
+
+                                <h3>
+                                    ${product.name}
+                                </h3>
+
+                                <span
+                                    class="new-product-category"
+                                >
+                                    ${categoryName}
+                                </span>
+
+                                <p>
+                                    Prix à définir
+                                </p>
+
+                            </div>
+
+                        </article>
+
+                    `;
+
+                }
+            ).join("");
+
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Erreur nouveautés :",
+            error
+        );
+
+
+        newProducts.innerHTML = `
+            <p class="no-products">
+                Impossible de charger
+                les nouveautés.
+            </p>
+        `;
+
+    }
+
+}
+
+
+/* =========================================
+   BOUTON ←
+========================================= */
+
+if (newPrev) {
+
+    newPrev.addEventListener(
+        "click",
+        function() {
+
+            newProducts.scrollBy({
+
+                left: -500,
+
+                behavior: "smooth"
+
+            });
+
+        }
+    );
+
+}
+
+
+/* =========================================
+   BOUTON →
+========================================= */
+
+if (newNext) {
+
+    newNext.addEventListener(
+        "click",
+        function() {
+
+            newProducts.scrollBy({
+
+                left: 500,
+
+                behavior: "smooth"
+
+            });
+
+        }
+    );
+
+}
+
+
+/* =========================================
+   LANCER
+========================================= */
+
+loadNewArrivals();
+
+/* =========================================
+   DÉFILEMENT AUTOMATIQUE DES NOUVEAUTÉS
+========================================= */
+
+let autoScrollInterval;
+
+function startNewProductsAutoScroll() {
+
+    if (!newProducts) return;
+
+    autoScrollInterval = setInterval(() => {
+
+        const maxScroll =
+            newProducts.scrollWidth -
+            newProducts.clientWidth;
+
+        /*
+            Si on arrive à la fin,
+            on revient doucement au début.
+        */
+
+        if (
+            newProducts.scrollLeft >=
+            maxScroll - 5
+        ) {
+
+            newProducts.scrollTo({
+
+                left: 0,
+
+                behavior: "smooth"
+
+            });
+
+        } else {
+
+            newProducts.scrollBy({
+
+                left: 280,
+
+                behavior: "smooth"
+
+            });
+
+        }
+
+    }, 3000); // toutes les 3 secondes
+
+}
+
+
+/* =========================================
+   PAUSE AU SURVOL
+========================================= */
+
+if (newProducts) {
+
+    newProducts.addEventListener(
+        "mouseenter",
+        () => clearInterval(autoScrollInterval)
+    );
+
+    newProducts.addEventListener(
+        "mouseleave",
+        () => startNewProductsAutoScroll()
+    );
+
+}
+
+
+/* =========================================
+   LANCER LE DÉFILEMENT
+========================================= */
+
+startNewProductsAutoScroll();

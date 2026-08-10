@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>VAREN — Collection</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+    <!-- =====================================
+         HEADER
+    ====================================== -->
+
+    <header class="site-header">
+
+        <a
+            href="index.html"
+            class="logo"
+        >
+
+            <img
+                src="images/Varan logo.png"
+                alt="VAREN"
+            >
+
+        </a>
+
+
+        <nav>
+
+            <a href="index.html">
+                Accueil
+            </a>
+
+            <a href="produits.html?categorie=homme">
+                Homme
+            </a>
+
+            <a href="produits.html?categorie=femme">
+                Femme
+            </a>
+
+            <a href="produits.html?categorie=enfants">
+                Enfants
+            </a>
+
+            <a href="index.html#nouveautes">
+                Nouveautés
+            </a>
+
+        </nav>
+
+
+        <div class="header-actions">
+
+            <button
+                id="searchBtn"
+                aria-label="Rechercher"
+            >
+                ⌕
+            </button>
+
+
+            <button
+                id="cartBtn"
+                aria-label="Panier"
+            >
+                🛍
+
+                <span class="cart-count">
+                    0
+                </span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================
+         CATALOGUE
+    ====================================== -->
+
+    <main class="catalogue">
+
+
+        <div class="catalogue-heading">
+
+            <p>
+                COLLECTION VAREN
+            </p>
+
+
+            <h1 id="categoryTitle">
+                Collection
+            </h1>
+
+        </div>
+
+
+
+        <!-- =================================
+             PRODUITS
+        ================================== -->
+
+        <div
+            class="products-grid"
+            id="productsGrid"
+        >
+
+            <p class="loading-products">
+                Chargement de la collection...
+            </p>
+
+        </div>
+
+
+    </main>
+
+
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
